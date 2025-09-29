@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Your Account</title>
+       <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<body>
+<h2>Welcome to your To do List</h2>
+
+<h3>Your To do:</h3>
+<ul>
+    <li th:each="todo : ${todos}">
+        <span th:text="${todo.title}"></span>
+        <span th:text="${todo.completed} ? '✅' : '❌'"></span>
+    </li>
+</ul>
+
+<h3>Add a new Todo:</h3>
+<form th:action="@{/account/add}" th:object="${newTodo}" method="post">
+    <input type="text" th:field="*{title}" placeholder="New task..." required />
+    <button type="submit">Add</button>
+</form>
+
+<p><a th:href="@{/logout}">Logout</a></p>
+</body>
+</html>
